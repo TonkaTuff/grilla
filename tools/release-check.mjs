@@ -2,7 +2,8 @@
 // Release check for grilla. Run from anywhere: node tools/release-check.mjs [--deny <file>]
 // 1. Installs this folder into a fresh temp skills dir and smoke-tests server.mjs:
 //    new, patch (one question), serve, an HTTP GET of the page, then stops the server.
-// 2. Scans every text file for leaks: absolute home paths, email addresses, and any
+// 2. Scans every text file git would publish (tracked, plus untracked files not ignored)
+//    for leaks; ignored files such as .journey/ are skipped. Outside a git repo it scans everything: absolute home paths, email addresses, and any
 //    extra patterns (one per line, case-insensitive) from --deny <file>. Keep that file
 //    outside the repo. base64 data: payloads are skipped (random letters match anything).
 // Exits 1 on any failure.
@@ -17,11 +18,16 @@ const args = process.argv.slice(2);
 const denyFile = args.includes("--deny") ? args[args.indexOf("--deny") + 1] : null;
 const fails = [];
 
+// Files git would publish: tracked plus untracked-but-not-ignored. null outside a git repo.
+const ls = spawnSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], { cwd: ROOT, encoding: "utf8" });
+const published = ls.status === 0 ? ls.stdout.split("\0").filter(Boolean).map((f) => path.join(ROOT, f)).filter((f) => fs.existsSync(f)) : null;
+
 // --- 1. clean install smoke ---
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "grilla-release-"));
 const skill = path.join(tmp, "skills", "grilla");
 const proj = path.join(tmp, "proj");
-fs.cpSync(ROOT, skill, { recursive: true, filter: (p) => !p.split(path.sep).includes(".git") });
+if (published) for (const f of published) fs.cpSync(f, path.join(skill, path.relative(ROOT, f)));
+else fs.cpSync(ROOT, skill, { recursive: true, filter: (p) => !p.split(path.sep).includes(".git") });
 fs.mkdirSync(proj);
 const env = { PATH: process.env.PATH, SYSTEMROOT: process.env.SYSTEMROOT ?? "", GRILL_HOME: path.join(tmp, ".grilla") };
 const node = (argv, input) =>
@@ -66,7 +72,7 @@ const extra = denyFile ? fs.readFileSync(denyFile, "utf8").split(/\r?\n/).map((s
 const allowEmail = (m) => /@(example\.com|users\.noreply\.github\.com)$/i.test(m);
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.name === ".git" ? [] : e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
-for (const file of walk(ROOT)) {
+for (const file of published ?? walk(ROOT)) {
   const rel = path.relative(ROOT, file);
   if (rel === path.join("tools", "release-check.mjs")) continue; // its own patterns would match
   let text;
@@ -79,7 +85,7 @@ for (const file of walk(ROOT)) {
   }
   for (const word of extra) if (text.toLowerCase().includes(word.toLowerCase())) fails.push(`leak: ${rel}: deny-list entry #${extra.indexOf(word) + 1}`);
 }
-console.log(`leak scan: ${extra.length} deny-list entries plus built-in path and email patterns`);
+console.log(`leak scan: ${published ? `${published.length} files git would publish` : "all files (not a git repo)"}, ${extra.length} deny-list entries plus built-in path and email patterns`);
 
 if (fails.length) { console.log(fails.map((f) => `FAIL ${f}`).join("\n")); process.exit(1); }
 console.log("release check: PASS");

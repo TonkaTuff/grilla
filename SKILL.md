@@ -32,6 +32,28 @@ The session is done when the frontier is empty: every branch visited, nothing si
 assumed. Do not act on the result until the user confirms you have reached a shared
 understanding.
 
+## Flow
+
+```mermaid
+flowchart LR
+    A["1 Start"] --> B["2 Explore"] --> C{"3 Terminal or browser"}
+    C --> D["4 Map the design tree"] --> E["5 Find the frontier"] --> F["6 Ask the round"] --> G["7 User answers"] --> H["8 Record"] --> I{"9 Questions left?"}
+    I -->|"yes"| E
+    I -->|"no"| J["10 Confirm"] --> K["11 Design doc"]
+```
+
+1. **Start**: `/grilla <topic>`, `/grilla --ui <topic>`, or `/grilla resume`.
+2. **Explore**: read the code and docs, `CONTEXT.md` and `docs/adr/` (Project docs). Look facts up, never ask for them.
+3. **Terminal or browser**: Choose the mode. Browser mode follows browser.md from here on.
+4. **Map the design tree**: every decision and the decisions that hang off it.
+5. **Find the frontier**: decisions whose prerequisites are settled.
+6. **Ask the round**: the whole frontier, each with options, a recommendation and a level.
+7. **User answers**: cards, a numbered list, or the browser page. A non-answer means ask again.
+8. **Record**: settled decisions; terms into `CONTEXT.md` as they settle; offer an ADR when all three gates pass.
+9. **Questions left?** Yes: back to 5. No: go on.
+10. **Confirm**: the user agrees you share one understanding. Act on nothing before this.
+11. **Design doc**: write `docs/<topic>-design.md` (Terminal mode Finish, or browser.md Finish).
+
 ## Project docs (glossary and ADRs)
 
 Both modes do this when the grill is about a codebase. Skip it for topics with no repo.

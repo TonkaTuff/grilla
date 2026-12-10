@@ -29,23 +29,18 @@ At the end you get `docs/<topic>-design.md`: a summary, the terms you settled on
 
 ```mermaid
 flowchart LR
-    A["1 Start"] --> B["2 Explore"] --> C{"3 Terminal or browser"}
-    C --> D["4 Map the design tree"] --> E["5 Find the frontier"] --> F["6 Ask the round"] --> G["7 You answer"] --> H["8 Record"] --> I{"9 Questions left?"}
-    I -->|"yes"| E
-    I -->|"no"| J["10 Confirm"] --> K["11 Design doc"]
+    A["Explore"] --> B["Rounds"] --> C["Confirm"] --> D["Design doc"]
+    B -->|"next round"| B
 ```
 
-1. **Start.** Run `/grilla <topic>`, say "grill me on <topic>", or use `/grilla --ui <topic>` for the browser. `/grilla resume` picks up a paused browser session.
-2. **Explore.** The agent reads your code and docs first, including `CONTEXT.md` (the project glossary) and `docs/adr/` if they exist. Facts it can look up, it looks up, often in a subagent. It never asks you for something it could find itself.
-3. **Terminal or browser.** Small and medium topics stay in the terminal. The browser page is for big designs (roughly 12 or more open questions, linked decisions, a session you will pause) or when you want to see a prototype. A terminal grill that grows can move to the browser without asking anything twice.
-4. **Map the design tree.** Every decision branches into the decisions that depend on it.
-5. **Find the frontier.** The frontier is every decision whose prerequisites are already settled: what can be asked now without guessing at an answer you have not given.
-6. **Ask the round.** The whole frontier goes out at once. Each question has options, a recommended answer with the reason, and a level (Skim, Check, Careful, Your call) so you know where to spend your attention.
-7. **You answer.** In the terminal you pick from question cards (Claude Code) or reply to a numbered list (other agents); "yes" accepts every recommendation. In the browser you answer in any order, discuss each question in its own thread, and press **Send to Agent** when ready. A reply that answers nothing gets the questions asked again.
-8. **Record.** Settled decisions are written down as they happen. In a codebase, new terms go into `CONTEXT.md` straight away, and a decision that is hard to reverse, would surprise a later reader and was a real trade-off gets an offer of an ADR.
-9. **Repeat.** Settled answers open up the next decisions, so the frontier is worked out again and the next round is asked. This continues until no questions are left.
-10. **Confirm.** Nothing is acted on until you agree the two of you share one understanding. In the browser, that is the **Finish grill** button.
-11. **Write the design doc.** `docs/<topic>-design.md` gets a summary, terms, why, locked decisions with the rejected options and why they lost, routine choices, verified facts, risks, deferred questions and open threads. In browser mode the latest visual is exported beside it.
+| Phase | What happens |
+|---|---|
+| 1. Explore | The agent reads your code and docs (`CONTEXT.md`, `docs/adr/`) and looks facts up itself. It never asks you for something it could find. |
+| 2. Rounds | Each round asks every question that can be answered now, each with options, a recommendation and a level (Skim, Check, Careful, Your call). You answer as cards, a numbered list or on the browser page. Decisions are recorded and new terms go into `CONTEXT.md`. Repeat until no questions are left. |
+| 3. Confirm | You confirm you share one understanding. Nothing is acted on before this. In the browser, press **Finish grill**. |
+| 4. Design doc | `docs/<topic>-design.md`: summary, terms, locked decisions with the options you turned down, routine choices, risks, deferred questions and open threads. |
+
+Rounds run in the terminal or on the browser page. That is a mode, not a phase: see [Use](#use).
 
 ## When to use it
 

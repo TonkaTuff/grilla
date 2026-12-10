@@ -36,23 +36,16 @@ understanding.
 
 ```mermaid
 flowchart LR
-    A["1 Start"] --> B["2 Explore"] --> C{"3 Terminal or browser"}
-    C --> D["4 Map the design tree"] --> E["5 Find the frontier"] --> F["6 Ask the round"] --> G["7 User answers"] --> H["8 Record"] --> I{"9 Questions left?"}
-    I -->|"yes"| E
-    I -->|"no"| J["10 Confirm"] --> K["11 Design doc"]
+    A["Explore"] --> B["Rounds"] --> C["Confirm"] --> D["Design doc"]
+    B -->|"next round"| B
 ```
 
-1. **Start**: `/grilla <topic>`, `/grilla --ui <topic>`, or `/grilla resume`.
-2. **Explore**: read the code and docs, `CONTEXT.md` and `docs/adr/` (Project docs). Look facts up, never ask for them.
-3. **Terminal or browser**: Choose the mode. Browser mode follows browser.md from here on.
-4. **Map the design tree**: every decision and the decisions that hang off it.
-5. **Find the frontier**: decisions whose prerequisites are settled.
-6. **Ask the round**: the whole frontier, each with options, a recommendation and a level.
-7. **User answers**: cards, a numbered list, or the browser page. A non-answer means ask again.
-8. **Record**: settled decisions; terms into `CONTEXT.md` as they settle; offer an ADR when all three gates pass.
-9. **Questions left?** Yes: back to 5. No: go on.
-10. **Confirm**: the user agrees you share one understanding. Act on nothing before this.
-11. **Design doc**: write `docs/<topic>-design.md` (Terminal mode Finish, or browser.md Finish).
+1. **Explore**: read the code and docs, `CONTEXT.md` and `docs/adr/` (Project docs). Look facts up; never ask the user for them.
+2. **Rounds**: ask the whole frontier, each question with options, a recommendation and a level; record answers, update `CONTEXT.md`, offer ADRs; recompute the frontier and repeat until it is empty. A non-answer means ask again.
+3. **Confirm**: the user confirms a shared understanding. Act on nothing before this.
+4. **Design doc**: write `docs/<topic>-design.md` (Terminal mode Finish, or browser.md Finish).
+
+Terminal or browser is a mode (Choose the mode), not a phase: rounds run in either.
 
 ## Project docs (glossary and ADRs)
 

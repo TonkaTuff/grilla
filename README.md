@@ -76,7 +76,7 @@ grilla builds on two MIT-licensed projects:
 - [grill-with-ui](https://github.com/jasonku09/grill-with-ui) by Jason Ku: the browser page, server, levels, ratings, Visualize and the design doc format.
 - [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock: the rounds-of-questions method, and the glossary and ADR rules from `grill-with-docs`.
 
-Their licence notices are in [LICENSE](LICENSE). The page embeds the Schibsted Grotesk and IBM Plex Mono fonts under the SIL Open Font License; see [THIRD-PARTY.md](THIRD-PARTY.md).
+Their licence notices are in [THIRD-PARTY.md](THIRD-PARTY.md). The page embeds the Schibsted Grotesk and IBM Plex Mono fonts under the SIL Open Font License; see [THIRD-PARTY.md](THIRD-PARTY.md).
 
 ## Licence
 

@@ -1,8 +1,66 @@
 # Third-party notices
 
+## Upstream code (MIT)
+
+grilla is adapted from the following MIT-licensed projects. Their notices are kept below.
+
+The browser page, server, levels, ratings, Visualize and the design doc format come from
+https://github.com/jasonku09/grill-with-ui, under this licence:
+
+```
+Copyright (c) 2026 Jason Ku
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+ADR-FORMAT.md and CONTEXT-FORMAT.md, and the project-docs rules in SKILL.md, come from
+https://github.com/mattpocock/skills (skills/engineering/grill-with-docs), under this licence:
+
+```
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Fonts
+
 page.html embeds two fonts as base64 WOFF2 subsets. Both are licensed under the SIL Open Font License, Version 1.1. Their copyright notices are below, followed by the licence text. IBM Plex Mono is subset and embedded under the CSS family name "Grilla Mono", because "Plex" is a Reserved Font Name under the licence.
 
-## Schibsted Grotesk
+### Schibsted Grotesk
 
 ```
 Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
@@ -17,7 +75,7 @@ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 
 ```
 
-## IBM Plex Mono
+### IBM Plex Mono
 
 ```
 Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"

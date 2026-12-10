@@ -1,5 +1,6 @@
 ---
 name: grilla
+license: MIT
 description: Grill the user relentlessly about a plan, decision, or idea until you share one understanding, then write it up as a design doc. Runs as question cards in the terminal, or on a local browser page for big designs (per-question threads, any-order answers, one Send button, a live prototype). Use when the user wants to stress-test their thinking, uses any 'grill' trigger phrase ("grill me", "grilling", "grilla", "grill with ui", "grill me in the browser"), invokes /grilla with a topic, or says "/grilla resume".
 ---
 

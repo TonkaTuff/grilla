@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/favicon.svg" width="120" alt="grilla logo: a blue gorilla face"></p>
+<p align="center"><img src="assets/grilla-logo.jpg" width="220" alt="grilla logo: a roaring gorilla in black ink"></p>
 
 # grilla
 
@@ -28,19 +28,11 @@ At the end you get `docs/<topic>-design.md`: a summary, the terms you settled on
 ## How it works
 
 ```mermaid
-flowchart TD
-    A["Start: /grilla topic"] --> B["Explore the code and docs"]
-    B --> C{"Terminal or browser?"}
-    C -->|"default"| D["Map the design tree"]
-    C -->|"browser: --ui or 12+ questions"| D
-    D --> E["Find the frontier"]
-    E --> F["Ask the round"]
-    F --> G["You answer"]
-    G --> H["Record decisions, update the glossary, offer ADRs"]
-    H --> I{"Questions left?"}
+flowchart LR
+    A["1 Start"] --> B["2 Explore"] --> C{"3 Terminal or browser"}
+    C --> D["4 Map the design tree"] --> E["5 Find the frontier"] --> F["6 Ask the round"] --> G["7 You answer"] --> H["8 Record"] --> I{"9 Questions left?"}
     I -->|"yes"| E
-    I -->|"no"| J["Confirm you agree"]
-    J --> K["Write docs/topic-design.md"]
+    I -->|"no"| J["10 Confirm"] --> K["11 Design doc"]
 ```
 
 1. **Start.** Run `/grilla <topic>`, say "grill me on <topic>", or use `/grilla --ui <topic>` for the browser. `/grilla resume` picks up a paused browser session.

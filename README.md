@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/favicon.svg" width="120" alt="grilla logo: a blue gorilla face"></p>
+
 # grilla
 
 An agent skill that interviews you about a plan, a decision or an idea until you and the agent agree on it, then writes the result up as a design doc.
@@ -22,6 +24,36 @@ By default each round shows up in the terminal, as question cards in Claude Code
 grilla is tested with Claude Code, in both modes. In Codex and omp it starts and asks its rounds correctly, but a full run through to the design doc is untested there.
 
 At the end you get `docs/<topic>-design.md`: a summary, the terms you settled on, the locked decisions with the options you turned down and why, routine choices, verified facts, risks, deferred questions and open threads. In a codebase, grilla also keeps `CONTEXT.md` (the project glossary) up to date as terms settle, and offers an ADR (`docs/adr/NNNN-<slug>.md`) for a decision that is hard to reverse, would surprise a later reader and was a real trade-off.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["Start: /grilla topic"] --> B["Explore the code and docs"]
+    B --> C{"Terminal or browser?"}
+    C -->|"default"| D["Map the design tree"]
+    C -->|"browser: --ui or 12+ questions"| D
+    D --> E["Find the frontier"]
+    E --> F["Ask the round"]
+    F --> G["You answer"]
+    G --> H["Record decisions, update the glossary, offer ADRs"]
+    H --> I{"Questions left?"}
+    I -->|"yes"| E
+    I -->|"no"| J["Confirm you agree"]
+    J --> K["Write docs/topic-design.md"]
+```
+
+1. **Start.** Run `/grilla <topic>`, say "grill me on <topic>", or use `/grilla --ui <topic>` for the browser. `/grilla resume` picks up a paused browser session.
+2. **Explore.** The agent reads your code and docs first, including `CONTEXT.md` (the project glossary) and `docs/adr/` if they exist. Facts it can look up, it looks up, often in a subagent. It never asks you for something it could find itself.
+3. **Terminal or browser.** Small and medium topics stay in the terminal. The browser page is for big designs (roughly 12 or more open questions, linked decisions, a session you will pause) or when you want to see a prototype. A terminal grill that grows can move to the browser without asking anything twice.
+4. **Map the design tree.** Every decision branches into the decisions that depend on it.
+5. **Find the frontier.** The frontier is every decision whose prerequisites are already settled: what can be asked now without guessing at an answer you have not given.
+6. **Ask the round.** The whole frontier goes out at once. Each question has options, a recommended answer with the reason, and a level (Skim, Check, Careful, Your call) so you know where to spend your attention.
+7. **You answer.** In the terminal you pick from question cards (Claude Code) or reply to a numbered list (other agents); "yes" accepts every recommendation. In the browser you answer in any order, discuss each question in its own thread, and press **Send to Agent** when ready. A reply that answers nothing gets the questions asked again.
+8. **Record.** Settled decisions are written down as they happen. In a codebase, new terms go into `CONTEXT.md` straight away, and a decision that is hard to reverse, would surprise a later reader and was a real trade-off gets an offer of an ADR.
+9. **Repeat.** Settled answers open up the next decisions, so the frontier is worked out again and the next round is asked. This continues until no questions are left.
+10. **Confirm.** Nothing is acted on until you agree the two of you share one understanding. In the browser, that is the **Finish grill** button.
+11. **Write the design doc.** `docs/<topic>-design.md` gets a summary, terms, why, locked decisions with the rejected options and why they lost, routine choices, verified facts, risks, deferred questions and open threads. In browser mode the latest visual is exported beside it.
 
 ## When to use it
 

@@ -36,8 +36,20 @@ understanding.
 
 ```mermaid
 flowchart LR
-    A["Explore"] --> B["Rounds"] --> C["Confirm"] --> D["Design doc"]
-    B -->|"next round"| B
+    subgraph P1["1 Explore"]
+        A1["Read code and docs"] --> A2["Look up facts"]
+    end
+    subgraph P2["2 Rounds"]
+        B1["Find the frontier"] --> B2["Ask the round"] --> B3["User answers"] --> B4["Record decisions, glossary, ADRs"]
+        B4 -->|"next round"| B1
+    end
+    subgraph P3["3 Confirm"]
+        C1["Shared understanding?"]
+    end
+    subgraph P4["4 Design doc"]
+        D1["Write docs/topic-design.md"]
+    end
+    P1 --> P2 --> P3 --> P4
 ```
 
 1. **Explore**: read the code and docs, `CONTEXT.md` and `docs/adr/` (Project docs). Look facts up; never ask the user for them.

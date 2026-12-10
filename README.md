@@ -29,16 +29,28 @@ At the end you get `docs/<topic>-design.md`: a summary, the terms you settled on
 
 ```mermaid
 flowchart LR
-    A["Explore"] --> B["Rounds"] --> C["Confirm"] --> D["Design doc"]
-    B -->|"next round"| B
+    subgraph P1["1 Explore"]
+        A1["Read code and docs"] --> A2["Look up facts"]
+    end
+    subgraph P2["2 Rounds"]
+        B1["Find the frontier"] --> B2["Ask the round"] --> B3["You answer"] --> B4["Record decisions, glossary, ADRs"]
+        B4 -->|"next round"| B1
+    end
+    subgraph P3["3 Confirm"]
+        C1["Shared understanding?"]
+    end
+    subgraph P4["4 Design doc"]
+        D1["Write docs/topic-design.md"]
+    end
+    P1 --> P2 --> P3 --> P4
 ```
 
-| Phase | What happens |
+| Phase | Steps |
 |---|---|
-| 1. Explore | The agent reads your code and docs (`CONTEXT.md`, `docs/adr/`) and looks facts up itself. It never asks you for something it could find. |
-| 2. Rounds | Each round asks every question that can be answered now, each with options, a recommendation and a level (Skim, Check, Careful, Your call). You answer as cards, a numbered list or on the browser page. Decisions are recorded and new terms go into `CONTEXT.md`. Repeat until no questions are left. |
-| 3. Confirm | You confirm you share one understanding. Nothing is acted on before this. In the browser, press **Finish grill**. |
-| 4. Design doc | `docs/<topic>-design.md`: summary, terms, locked decisions with the options you turned down, routine choices, risks, deferred questions and open threads. |
+| 1. Explore | **Read code and docs**: the agent reads your code, `CONTEXT.md` (the glossary) and `docs/adr/`.<br>**Look up facts**: anything it can find, it finds itself, often in a subagent. It only asks you for decisions. |
+| 2. Rounds | **Find the frontier**: every decision whose prerequisites are settled, so it can be asked without guessing.<br>**Ask the round**: the whole frontier at once, each question with options, a recommendation and a level (Skim, Check, Careful, Your call).<br>**You answer**: question cards, a numbered list, or the browser page. "yes" accepts every recommendation; a reply that answers nothing gets the questions asked again.<br>**Record**: decisions are written down, new terms go into `CONTEXT.md`, and a hard-to-reverse trade-off gets an ADR offer. Then the next round, until no questions are left. |
+| 3. Confirm | **Shared understanding?** You confirm you and the agent agree. Nothing is acted on before this. In the browser, press **Finish grill**. |
+| 4. Design doc | **Write the doc**: `docs/<topic>-design.md` with a summary, terms, locked decisions and the options you turned down, routine choices, verified facts, risks, deferred questions and open threads. |
 
 Rounds run in the terminal or on the browser page. That is a mode, not a phase: see [Use](#use).
 
